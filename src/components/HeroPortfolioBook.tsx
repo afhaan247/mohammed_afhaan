@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { HERO_BOOK_MEDIA, type BookMediaPage } from '../data/portfolio';
 import { ArrowUpRightIcon, FileTextIcon } from './Icons';
+import { OptimizedPicture, specKeyFromSrc } from './OptimizedPicture';
 import './HeroPortfolioBook.css';
 
 interface BookFace {
@@ -111,18 +112,32 @@ function useIsSinglePage(): boolean {
   return single;
 }
 
+const BOOK_MEDIA_SIZES = '(max-width: 760px) 84vw, 230px';
+
 const renderMediaFace = (item: BookMediaPage): BookFace => {
   if (item.kind === 'pdf') {
+    const key = specKeyFromSrc(item.previewSrc);
     return {
       ariaLabel: item.title,
       content: (
         <>
           <div className="hb-media-frame">
-            {item.previewSrc ? (
+            {key ? (
+              <OptimizedPicture
+                specKey={key}
+                alt={item.alt ?? item.title}
+                className="hb-media-frame__img"
+                sizes={BOOK_MEDIA_SIZES}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : item.previewSrc ? (
               <img
                 src={item.previewSrc}
                 alt={item.alt ?? item.title}
                 className="hb-media-frame__img"
+                loading="lazy"
+                decoding="async"
               />
             ) : (
               <div className="hb-pdf-fallback">PDF</div>
@@ -165,18 +180,30 @@ const renderMediaFace = (item: BookMediaPage): BookFace => {
     };
   }
 
+  const key = specKeyFromSrc(item.src);
   return {
     ariaLabel: item.title,
     content: (
       <>
         <div className="hb-media-frame">
-          {item.src && (
+          {key ? (
+            <OptimizedPicture
+              specKey={key}
+              alt={item.alt ?? item.title}
+              className="hb-media-frame__img"
+              sizes={BOOK_MEDIA_SIZES}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : item.src ? (
             <img
               src={item.src}
               alt={item.alt ?? item.title}
               className="hb-media-frame__img"
+              loading="lazy"
+              decoding="async"
             />
-          )}
+          ) : null}
         </div>
 
         <h2 className="hb-title">{item.title}</h2>
@@ -400,8 +427,6 @@ const CurvedStripNode: React.FC<CurvedStripNodeProps> = ({
   );
 };
 
-const OPENING_PORTRAIT_SRC = '/book/mohammed-afhaan-portrait.png';
-
 interface StampPhoto {
   id: string;
   src: string;
@@ -455,10 +480,14 @@ const renderOpeningFaces = (): BookFace[] => [
       <div className="hb-plate">
         <div className="hb-plate__mat">
           <div className="hb-plate__frame">
-            <img
-              src={OPENING_PORTRAIT_SRC}
+            <OptimizedPicture
+              specKey="mohammed-afhaan-portrait"
               alt="Portrait diptych illustration of Mohammed Afhaan"
               className="hb-plate__img"
+              sizes="(max-width: 760px) 84vw, 220px"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
             />
           </div>
         </div>
@@ -474,10 +503,13 @@ const renderOpeningFaces = (): BookFace[] => [
             <figure key={photo.id} className={`hb-stamp hb-stamp--${photo.variant}`}>
               <div className="hb-stamp__perf">
                 <div className="hb-stamp__window">
-                  <img
-                    src={photo.src}
+                  <OptimizedPicture
+                    specKey={photo.id}
                     alt={photo.alt}
                     className="hb-stamp__img"
+                    sizes="(max-width: 760px) 24vw, 68px"
+                    loading="eager"
+                    decoding="async"
                   />
                 </div>
               </div>
@@ -582,6 +614,18 @@ export const HeroPortfolioBook: React.FC = () => {
   const [turnedCount, setTurnedCount] = useState(1);
   const turnedCountRef = useRef(1);
   turnedCountRef.current = turnedCount;
+
+  // Defer off-page book media until the user interacts with or approaches those spreads
+  const [unlockedSpread, setUnlockedSpread] = useState(1);
+  const unlockNextSpread = useCallback(() => {
+    setUnlockedSpread((prev) =>
+      Math.min(maxTurned, Math.max(prev, turnedCountRef.current + 1))
+    );
+  }, [maxTurned]);
+
+  useEffect(() => {
+    setUnlockedSpread((prev) => Math.max(prev, turnedCount));
+  }, [turnedCount]);
 
   const [singleIndex, setSingleIndex] = useState(0);
   const singleIndexRef = useRef(0);
@@ -1441,6 +1485,12 @@ export const HeroPortfolioBook: React.FC = () => {
             : 'Open portfolio book displaying project screenshots and TechNova Finalist certificate. Drag corners, click edges, or use Left and Right arrow keys to turn pages.'
         }
         onKeyDown={handleKeyDown}
+        onPointerEnter={() => {
+          if (!isSinglePage) unlockNextSpread();
+        }}
+        onFocus={() => {
+          if (!isSinglePage) unlockNextSpread();
+        }}
       >
         <div className={`hb-cover${isSinglePage ? ' hb-cover--single' : ''}`}>
           {/* Original inline SVG antique volume silhouette: worn cover, curved spine & substantial multi-sheet stack */}
@@ -1901,6 +1951,12 @@ export const HeroPortfolioBook: React.FC = () => {
 
                   const frontPageNum = idx * 2;
                   const backPageNum = idx * 2 + 1;
+                  const shouldMountFront =
+                    idx <= unlockedSpread ||
+                    (activeTurn !== null && !activeTurn.singleMode && activeTurn.leafIndex === idx);
+                  const shouldMountBack =
+                    idx < unlockedSpread ||
+                    (activeTurn !== null && !activeTurn.singleMode && activeTurn.leafIndex === idx);
 
                   return (
                     <div
@@ -1917,12 +1973,15 @@ export const HeroPortfolioBook: React.FC = () => {
                         aria-hidden={isTurned}
                         onPointerDown={
                           isTopRight
-                            ? (e) => startLeafDrag(idx, 'forward', e, false)
+                            ? (e) => {
+                                unlockNextSpread();
+                                startLeafDrag(idx, 'forward', e, false);
+                              }
                             : undefined
                         }
                       >
                         <FaceInner
-                          content={leaf.front.content}
+                          content={shouldMountFront ? leaf.front.content : null}
                           pageNum={frontPageNum}
                           side="front"
                           hint={isTopRight ? 'Drag / click →' : undefined}
@@ -1952,7 +2011,7 @@ export const HeroPortfolioBook: React.FC = () => {
                         }
                       >
                         <FaceInner
-                          content={leaf.back.content}
+                          content={shouldMountBack ? leaf.back.content : null}
                           pageNum={backPageNum}
                           side="back"
                           hint={isTopLeft ? '← Turn back' : undefined}

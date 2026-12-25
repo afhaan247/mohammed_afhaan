@@ -83,6 +83,14 @@
   padding: 4px;
 }
 
+.work-frame__inner picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
 .work-frame__img {
   display: block;
   width: 100%;

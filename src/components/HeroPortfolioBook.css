@@ -445,6 +445,16 @@
   justify-content: center;
 }
 
+.hb-plate__frame picture,
+.hb-stamp__window picture,
+.hb-media-frame picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
 .hb-plate__img {
   display: block;
   width: 100%;

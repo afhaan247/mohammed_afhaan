@@ -5,6 +5,7 @@ import {
   type ProjectCategory,
 } from '../data/portfolio';
 import { ArrowUpRightIcon, FileTextIcon } from '../components/Icons';
+import { OptimizedPicture, specKeyFromSrc } from '../components/OptimizedPicture';
 import { ProjectCard } from '../components/ProjectCard';
 import './ProjectsPage.css';
 
@@ -116,11 +117,28 @@ export const ProjectsPage: React.FC = () => {
                 <div className="work-row__media">
                   <figure className="work-frame">
                     <div className="work-frame__inner">
-                      <img
-                        src={item.imageSrc}
-                        alt={item.imageAlt}
-                        className="work-frame__img"
-                      />
+                      {(() => {
+                        const key = specKeyFromSrc(item.imageSrc);
+                        return key ? (
+                          <OptimizedPicture
+                            specKey={key}
+                            alt={item.imageAlt}
+                            className="work-frame__img"
+                            sizes="(max-width: 900px) 92vw, 560px"
+                            loading={idx === 0 ? 'eager' : 'lazy'}
+                            decoding={idx === 0 ? 'sync' : 'async'}
+                            fetchPriority={idx === 0 ? 'high' : undefined}
+                          />
+                        ) : (
+                          <img
+                            src={item.imageSrc}
+                            alt={item.imageAlt}
+                            className="work-frame__img"
+                            loading={idx === 0 ? 'eager' : 'lazy'}
+                            decoding="async"
+                          />
+                        );
+                      })()}
                     </div>
                   </figure>
                 </div>
