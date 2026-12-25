@@ -273,7 +273,7 @@ export const PROFILE: Profile = {
     tail: '& full-stack products.',
   },
   heroIntro:
-    'I’m Mohammed Afhaan, an AI/ML Engineer who builds practical intelligent systems and full-stack web applications with Python, FastAPI, React.js, and machine learning. Pursuing a B.Tech in Information Technology, with software engineering internship experience and published IEEE conference research.',
+    'I’m Mohammed Afhaan, a developer turning bold ideas into intelligent, beautifully crafted digital experiences. I shape complex challenges into clear solutions, blending creative thinking, thoughtful design, and purposeful engineering to make technology feel intuitive, effortless, and unmistakably human.',
   aboutIntro:
     'I’m Mohammed Afhaan, an aspiring software and AI/ML engineer based in Vellore, Tamil Nadu, India. I enjoy connecting backend architecture, relational databases, responsive interfaces, and machine learning integration into dependable web applications.',
   aboutSecondary:
