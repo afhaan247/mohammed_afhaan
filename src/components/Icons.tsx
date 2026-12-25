@@ -93,13 +93,18 @@ export const BrandMarkIcon: React.FC<{ size?: number }> = ({ size = 28 }) => (
   >
     <rect width="32" height="32" fill="#590907" />
     <rect x="3" y="3" width="26" height="26" stroke="#E8D2B5" strokeWidth="1.5" />
-    <circle cx="10.5" cy="11" r="2.2" fill="#B66A50" />
-    <circle cx="21.5" cy="11" r="2.2" fill="#9FA69A" />
-    <circle cx="16" cy="21.5" r="2.6" fill="#E8D2B5" />
-    <path
-      d="M10.5 11 L21.5 11 M10.5 11 L16 21.5 M21.5 11 L16 21.5"
-      stroke="#E8D2B5"
-      strokeWidth="1.4"
-    />
+    <text
+      x="16"
+      y="16.5"
+      textAnchor="middle"
+      dominantBaseline="central"
+      fill="#E8D2B5"
+      fontFamily="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+      fontSize="13"
+      fontWeight="600"
+      letterSpacing="-0.02em"
+    >
+      01
+    </text>
   </svg>
 );
