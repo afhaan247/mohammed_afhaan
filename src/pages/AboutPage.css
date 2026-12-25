@@ -1,0 +1,199 @@
+/* About Page Styles — Strictly #E8D2B5, #590907, #9FA69A */
+
+.page-hero {
+  padding-top: clamp(2.75rem, 6vw, 4.75rem);
+  padding-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  border-bottom: var(--border-strong);
+}
+
+.page-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 760px;
+}
+
+.page-hero__lead {
+  font-size: clamp(1.08rem, 1.5vw, 1.25rem);
+  line-height: var(--leading-relaxed);
+}
+
+.about-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.about-prose {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+.about-sidebar-card {
+  background-color: var(--color-burgundy);
+  color: var(--color-cream);
+  border: var(--border-strong);
+  box-shadow: var(--shadow-offset-sage);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.about-sidebar-card__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-sage);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-copper);
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.skill-card {
+  background-color: var(--color-cream);
+  color: var(--color-burgundy);
+  border: var(--border-strong);
+  box-shadow: var(--shadow-offset-sm);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.skill-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--color-copper);
+}
+
+.skill-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+}
+
+.skill-card__note {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.skill-card__list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.skill-card__chip {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: 0.35rem 0.65rem;
+  background-color: var(--color-sage);
+  color: var(--color-burgundy);
+  border: 1px solid var(--color-burgundy);
+  font-weight: 500;
+}
+
+/* Timeline (Experience & Education) */
+.timeline {
+  list-style: none;
+  border-top: var(--border-strong);
+}
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-block: var(--space-8);
+  border-bottom: var(--border-hairline);
+}
+
+.timeline__period {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  font-weight: 600;
+  padding-top: 0.25rem;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-copper);
+  align-self: flex-start;
+}
+
+.timeline__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.timeline__role-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.timeline__role {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  line-height: var(--leading-snug);
+}
+
+.timeline__org {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.timeline__summary {
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  max-width: 68ch;
+}
+
+@media (max-width: 880px) {
+  .about-split,
+  .skills-grid,
+  .timeline__item {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-prose {
+    font-size: var(--text-base);
+    gap: var(--space-4);
+  }
+
+  .about-sidebar-card,
+  .skill-card {
+    padding: var(--space-5);
+  }
+
+  .timeline__item {
+    padding-block: var(--space-6);
+  }
+
+  .timeline__role {
+    font-size: 1.35rem;
+  }
+
+  .about-prose .btn {
+    flex: 1 1 auto;
+  }
+}

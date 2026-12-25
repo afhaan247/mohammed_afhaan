@@ -1,0 +1,113 @@
+/* ==========================================================================
+   DESIGN TOKENS — STRICT 4-COLOR PALETTE
+   --------------------------------------------------------------------------
+   Palette audit:
+   - Cream beige:   #E8D2B5
+   - Deep burgundy: #590907
+   - Sage grey:     #9FA69A
+   - Muted copper:  #B66A50 (SMALL ACCENTS ONLY — markers, tags, rules, diagram highlights)
+
+   WCAG 2.1 Contrast Ratios (verified):
+   - #590907 on #E8D2B5 => 9.76:1 (AAA normal & large text)
+   - #E8D2B5 on #590907 => 9.76:1 (AAA normal & large text)
+   - #590907 on #9FA69A => 5.72:1 (AA+ normal, AAA large text)
+   - #9FA69A on #590907 => 5.72:1 (AA+ normal, AAA large text)
+   - #9FA69A on #E8D2B5 => 1.71:1 (DECORATIVE BORDERS / RULES / FILLS ONLY — NEVER TEXT)
+   - #B66A50 on #590907 => 3.52:1 (AA non-text UI / accents / rules — NEVER small body text)
+   - #B66A50 on #E8D2B5 => 2.77:1 (small non-text markers / rules only — NEVER text)
+   - #B66A50 on #9FA69A => 1.62:1 (small non-text borders / stripes only — NEVER text)
+   ========================================================================== */
+
+:root {
+  /* Palette primitives (ONLY allowed colors in the entire UI) */
+  --color-cream: #E8D2B5;
+  --color-burgundy: #590907;
+  --color-sage: #9FA69A;
+  --color-copper: #B66A50;
+
+  /* Semantic surfaces */
+  --surface-canvas: var(--color-cream);
+  --surface-support: var(--color-sage);
+  --surface-emphasis: var(--color-burgundy);
+
+  /* Semantic foregrounds (always paired for WCAG AA/AAA readability) */
+  --ink-on-cream: var(--color-burgundy);
+  --ink-on-sage: var(--color-burgundy);
+  --ink-on-burgundy: var(--color-cream);
+  --ink-muted-on-burgundy: var(--color-sage);
+
+  /* Structural borders & rules */
+  --border-strong: 2px solid var(--color-burgundy);
+  --border-hairline: 1px solid var(--color-burgundy);
+  --border-sage: 1px solid var(--color-sage);
+  --border-copper: 1px solid var(--color-copper);
+  --border-copper-strong: 2px solid var(--color-copper);
+  --border-on-burgundy: 1px solid var(--color-cream);
+  --border-on-burgundy-muted: 1px solid var(--color-sage);
+
+  /* Solid offset shadows (zero blur, zero extra colors, zero opacity blends) */
+  --shadow-offset-sm: 4px 4px 0 var(--color-burgundy);
+  --shadow-offset-md: 6px 6px 0 var(--color-burgundy);
+  --shadow-offset-sage: 6px 6px 0 var(--color-sage);
+  --shadow-offset-cream: 6px 6px 0 var(--color-cream);
+
+  /* Typography */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", Times, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid type scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+  --text-3xl: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-4xl: clamp(2.05rem, 5vw, 4.25rem);
+  --text-hero: clamp(2.2rem, 6.2vw, 5.5rem);
+
+  /* Line heights */
+  --leading-tight: 1.04;
+  --leading-snug: 1.18;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  /* Tracking */
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.06em;
+  --tracking-widest: 0.14em;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Layout */
+  --container-max: 1200px;
+  --container-narrow: 780px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-height: 76px;
+
+  /* Corners (editorial crispness with subtle rounding where fitting) */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 420ms;
+}

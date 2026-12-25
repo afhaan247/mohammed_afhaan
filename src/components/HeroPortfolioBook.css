@@ -1,0 +1,1108 @@
+/* ==========================================================================
+   ANTIQUE PORTFOLIO BOOK (DESKTOP SPREAD + MOBILE SINGLE-PAGE)
+   --------------------------------------------------------------------------
+   Palette ONLY: #E8D2B5 (cream), #590907 (burgundy), #9FA69A (sage), #B66A50 (copper)
+   Zero gradients, zero opacity blends, zero blurred shadows, zero image filters.
+   ========================================================================== */
+
+.hb-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 620px;
+  justify-self: center;
+  align-self: start;
+  margin-top: var(--space-2);
+}
+
+.hb-wrapper--single {
+  max-width: 440px;
+  overflow-x: clip;
+  margin-inline: auto;
+  padding-bottom: 8px;
+}
+
+.hb-stage {
+  position: relative;
+  width: 100%;
+  outline-offset: 6px;
+}
+
+.hb-stage:focus-visible {
+  outline: 2px solid var(--color-burgundy);
+}
+
+/* Worn open antique volume wrapper — sculpted inline SVG supplies irregular cover & multi-sheet stack */
+.hb-cover {
+  position: relative;
+  width: 100%;
+  padding: 14px 22px 34px;
+  isolation: isolate;
+}
+
+.hb-cover--single {
+  padding: 13px 21px 33px 15px;
+}
+
+.hb-volume-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  display: block;
+}
+
+.hb-edge-group {
+  transform-box: fill-box;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hb-book {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 492px;
+  perspective: 1600px;
+  perspective-origin: 50% 44%;
+  transform-style: preserve-3d;
+  background-color: var(--color-cream);
+  border: 1.5px solid var(--color-burgundy);
+  border-radius: 3px 6px 5px 4px;
+  touch-action: pan-y;
+}
+
+.hb-book--single {
+  height: 528px;
+  perspective: 1400px;
+  perspective-origin: 18% 46%;
+  border-radius: 2px 5px 6px 2px;
+}
+
+/* Lock selection cleanly only while a sheet is actively turning/dragging */
+.hb-book--turning,
+.hb-book--turning .hb-leaf__face,
+.hb-book--turning .hb-single-page {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Hand-stitched central spine hinge with four copper cords */
+.hb-spine {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 50%;
+  width: 12px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 34px;
+}
+
+/* Mobile single-page spine bound down the left edge */
+.hb-spine--left {
+  left: 0;
+  width: 10px;
+  transform: translateX(-50%);
+  padding-block: 38px;
+}
+
+.hb-spine::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background-color: var(--color-burgundy);
+}
+
+.hb-spine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-left: 1px solid var(--color-sage);
+  border-right: 1px solid var(--color-sage);
+}
+
+.hb-spine__stitch {
+  position: relative;
+  z-index: 41;
+  width: 12px;
+  height: 4px;
+  background-color: var(--color-copper);
+  border: 1px solid var(--color-burgundy);
+}
+
+.hb-spine--left .hb-spine__stitch {
+  width: 10px;
+}
+
+/* Full-width single page for mobile phones */
+.hb-single-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.05rem 1rem 0.9rem 1.35rem;
+  background-color: var(--color-cream);
+  color: var(--color-burgundy);
+  overflow: hidden;
+  z-index: 4;
+  touch-action: pan-y;
+}
+
+.hb-single-verso {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-cream);
+  border-left: 2px solid var(--color-burgundy);
+  border-right: 1px solid var(--color-sage);
+}
+
+/* Static resting double-sided leaves (desktop spread) */
+.hb-leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.hb-leaf--hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hb-leaf__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1rem 0.78rem;
+  background-color: var(--color-cream);
+  color: var(--color-burgundy);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  user-select: text;
+}
+
+.hb-leaf__face--front {
+  transform: rotateY(0deg);
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--color-burgundy);
+  border-right: 2px solid var(--color-burgundy);
+  border-radius: 0 3px 2px 0;
+}
+
+.hb-leaf__face--back {
+  transform: rotateY(180deg);
+  padding-right: 1.25rem;
+  border-right: 1px solid var(--color-burgundy);
+  border-left: 2px solid var(--color-burgundy);
+  border-radius: 3px 0 0 2px;
+}
+
+/* ==========================================================================
+   ARTICULATED 16-STRIP CURVED PAPER MESH (ACTIVE DURING DRAG / TURN / FLUTTER)
+   ========================================================================== */
+
+.hb-mesh {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 60;
+  will-change: transform;
+}
+
+.hb-mesh--single {
+  left: 0;
+  width: 100%;
+}
+
+.hb-strip {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hb-strip__face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-cream);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.hb-strip__face--front {
+  transform: rotateY(0deg);
+}
+
+.hb-strip__face--back {
+  transform: rotateY(180deg);
+}
+
+.hb-strip__clone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1rem 0.78rem;
+  background-color: var(--color-cream);
+  color: var(--color-burgundy);
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+}
+
+.hb-strip__clone.hb-leaf__face--front {
+  transform: none;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--color-burgundy);
+  border-right: 2px solid var(--color-burgundy);
+}
+
+.hb-strip__clone.hb-leaf__face--single {
+  padding: 1.05rem 1rem 0.9rem 1.35rem;
+  border-left: 1px solid var(--color-burgundy);
+  border-right: 2px solid var(--color-burgundy);
+}
+
+.hb-strip__clone.hb-leaf__face--back {
+  transform: none;
+  padding-right: 1.25rem;
+  border-right: 1px solid var(--color-burgundy);
+  border-left: 2px solid var(--color-burgundy);
+}
+
+.hb-strip__clone.hb-leaf__face--single-back {
+  padding: 0;
+  border: 0;
+}
+
+.hb-strip__face--spine-front {
+  border-left: 1px solid var(--color-burgundy);
+}
+
+.hb-strip__face--spine-back {
+  border-right: 1px solid var(--color-burgundy);
+}
+
+.hb-strip__face--outer-front {
+  border-right: 2px solid var(--color-burgundy);
+  border-radius: 0 3px 2px 0;
+}
+
+.hb-strip__face--outer-back {
+  border-left: 2px solid var(--color-burgundy);
+  border-radius: 3px 0 0 2px;
+}
+
+/* Dynamic solid-palette paper edge thickness & copper rim while sheet bends */
+.hb-strip__face--outer-front.hb-strip__outer--active {
+  border-right: 2.5px solid var(--color-copper);
+  box-shadow:
+    2px 0 0 var(--color-sage),
+    3.5px 0 0 var(--color-burgundy);
+}
+
+.hb-strip__face--outer-back.hb-strip__outer--active {
+  border-left: 2.5px solid var(--color-copper);
+  box-shadow:
+    -2px 0 0 var(--color-sage),
+    -3.5px 0 0 var(--color-burgundy);
+}
+
+/* Subtle solid sage crease line disabled across media screenshots for crisp legibility */
+.hb-strip__crease {
+  display: none;
+}
+
+/* Corner dog-ear turn cue */
+.hb-corner-btn {
+  position: absolute;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-sage);
+  cursor: grab;
+  z-index: 6;
+  transition: background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.hb-corner-btn--right {
+  right: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  border-top: 1px solid var(--color-burgundy);
+  border-left: 1px solid var(--color-burgundy);
+}
+
+.hb-corner-btn--left {
+  left: 0;
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+  border-top: 1px solid var(--color-burgundy);
+  border-right: 1px solid var(--color-burgundy);
+}
+
+.hb-corner-btn:hover {
+  background-color: var(--color-copper);
+}
+
+/* Decorative corner dog-ear mirror shown on turning mesh so transition is seamless */
+.hb-corner-cue {
+  position: absolute;
+  bottom: 0;
+  width: 30px;
+  height: 30px;
+  background-color: var(--color-copper);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.hb-corner-cue--right {
+  right: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  border-top: 1px solid var(--color-burgundy);
+  border-left: 1px solid var(--color-burgundy);
+}
+
+.hb-corner-cue--left {
+  left: 0;
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+  border-top: 1px solid var(--color-burgundy);
+  border-right: 1px solid var(--color-burgundy);
+}
+
+.hb-corner-cue--left-soft {
+  left: 0;
+  width: 22px;
+  height: 22px;
+  background-color: var(--color-sage);
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+  border-top: 1px solid var(--color-burgundy);
+  border-right: 1px solid var(--color-burgundy);
+}
+
+/* ==========================================================================
+   OPENING ABOUT ME SPREAD (PORTRAIT PLATE + EDITORIAL BIO)
+   ========================================================================== */
+
+.hb-plate {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0.48rem;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.hb-plate__mat {
+  width: 100%;
+  padding: 4px;
+  border: 1px solid var(--color-sage);
+  background-color: var(--color-cream);
+  flex-shrink: 0;
+}
+
+.hb-plate__frame {
+  width: 100%;
+  border: 1.5px solid var(--color-burgundy);
+  background-color: var(--color-cream);
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hb-plate__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 158px;
+  object-fit: contain;
+}
+
+.hb-plate__legend {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.12rem;
+  padding-inline: 0.3rem;
+  flex-shrink: 0;
+}
+
+.hb-plate__rule {
+  width: 28px;
+  height: 1.5px;
+  background-color: var(--color-copper);
+  margin-bottom: 0.08rem;
+}
+
+.hb-plate__name {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+}
+
+.hb-plate__role {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: var(--color-burgundy);
+}
+
+/* Loose, unordered postage-stamp collage inspired by a collector's album page */
+.hb-stamps {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 186px;
+  max-height: 204px;
+  border: 1px solid var(--color-sage);
+  background-color: var(--color-cream);
+  margin-top: 0.12rem;
+}
+
+.hb-stamp {
+  position: absolute;
+  margin: 0;
+  box-sizing: border-box;
+  background-color: var(--color-cream);
+  box-shadow: 2px 2px 0 var(--color-sage);
+}
+
+/* Perforated stamp frame using only solid palette dots/borders */
+.hb-stamp__perf {
+  padding: 3px;
+  background-color: var(--color-cream);
+  border: 2px dotted var(--color-burgundy);
+}
+
+.hb-stamp__window {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--color-burgundy);
+  background-color: var(--color-cream);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hb-stamp__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Mixed sizes & slight informal rotations — zero overlap across any face */
+.hb-stamp--s1 {
+  width: 28.5%;
+  left: 2%;
+  top: 2.5%;
+  transform: rotate(-4deg);
+  z-index: 3;
+}
+
+.hb-stamp--s1 .hb-stamp__perf {
+  border-color: var(--color-burgundy);
+}
+
+.hb-stamp--s2 {
+  width: 23.5%;
+  left: 36.5%;
+  top: 1.5%;
+  transform: rotate(3.5deg);
+  z-index: 2;
+}
+
+.hb-stamp--s2 .hb-stamp__perf {
+  border-color: var(--color-copper);
+}
+
+.hb-stamp--s3 {
+  width: 26%;
+  left: 68.5%;
+  top: 5.5%;
+  transform: rotate(-2.5deg);
+  z-index: 4;
+}
+
+.hb-stamp--s3 .hb-stamp__perf {
+  border-color: var(--color-burgundy);
+}
+
+.hb-stamp--s4 {
+  width: 26%;
+  left: 5.5%;
+  top: 53%;
+  transform: rotate(4.5deg);
+  z-index: 2;
+}
+
+.hb-stamp--s4 .hb-stamp__perf {
+  border-color: var(--color-copper);
+}
+
+.hb-stamp--s5 {
+  width: 28%;
+  left: 37%;
+  top: 43%;
+  transform: rotate(-3deg);
+  z-index: 5;
+}
+
+.hb-stamp--s5 .hb-stamp__perf {
+  border-color: var(--color-burgundy);
+}
+
+.hb-stamp--s6 {
+  width: 24%;
+  left: 71.5%;
+  top: 54%;
+  transform: rotate(4deg);
+  z-index: 3;
+}
+
+.hb-stamp--s6 .hb-stamp__perf {
+  border-color: var(--color-sage);
+}
+
+.hb-about {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.72rem;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.hb-about__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1.5px solid var(--color-copper);
+}
+
+.hb-about__name {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+}
+
+.hb-about__role {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: var(--color-burgundy);
+}
+
+.hb-about__headline {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-burgundy);
+}
+
+.hb-about__bio {
+  font-size: 0.7rem;
+  line-height: 1.46;
+  color: var(--color-burgundy);
+}
+
+.hb-about__closing {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-sage);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-burgundy);
+}
+
+/* Clean media-first page content order: 1. Visual -> 2. Title -> 3. Details -> 4. Actions */
+.hb-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.hb-media-frame {
+  width: 100%;
+  flex-shrink: 0;
+  border: 1.5px solid var(--color-burgundy);
+  background-color: var(--color-cream);
+  padding: 2px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hb-media-frame__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 215px;
+  object-fit: contain;
+}
+
+.hb-pdf-fallback {
+  height: 186px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.hb-title {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--color-burgundy);
+  padding-bottom: 0.42rem;
+  border-bottom: 1.5px solid var(--color-copper);
+}
+
+.hb-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.hb-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.hb-detail__heading {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+}
+
+.hb-detail__text {
+  font-size: 0.72rem;
+  line-height: 1.42;
+  color: var(--color-burgundy);
+}
+
+.hb-detail__note {
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1.38;
+}
+
+.hb-detail__slot {
+  font-style: italic;
+  padding: 0.34rem 0.5rem;
+  border: 1px dashed var(--color-sage);
+  background-color: var(--color-cream);
+}
+
+.hb-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+  position: relative;
+  z-index: 5;
+}
+
+.hb-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.64rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-decoration: none;
+  background-color: var(--color-burgundy);
+  color: var(--color-cream);
+  border: 1px solid var(--color-burgundy);
+  border-radius: var(--radius-sm);
+}
+
+.hb-link:hover {
+  background-color: var(--color-sage);
+  color: var(--color-burgundy);
+}
+
+.hb-link--secondary {
+  background-color: var(--color-cream);
+  color: var(--color-burgundy);
+}
+
+.hb-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding-top: 0.34rem;
+  border-top: 1px solid var(--color-sage);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hb-page-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-weight: 600;
+}
+
+.hb-page-num::before {
+  content: "";
+  width: 8px;
+  height: 2px;
+  background-color: var(--color-copper);
+}
+
+.hb-footer--right {
+  padding-right: 18px;
+}
+
+.hb-footer--left {
+  padding-left: 18px;
+}
+
+.hb-edge-hint {
+  font-size: 0.54rem;
+  letter-spacing: 0.05em;
+}
+
+/* Tablet & landscape phone 2-page spread refinement */
+@media (max-width: 960px) and (min-width: 761px) {
+  .hb-wrapper {
+    max-width: 660px;
+    margin-top: var(--space-4);
+    margin-inline: auto;
+  }
+
+  .hb-book {
+    height: 478px;
+  }
+
+  .hb-media-frame__img {
+    max-height: 175px;
+  }
+}
+
+/* Mobile single-page manuscript typography & comfortable touch sizing */
+@media (max-width: 760px) {
+  .hb-wrapper--single {
+    margin-top: var(--space-4);
+    scroll-margin-top: calc(var(--header-height) + var(--space-4));
+  }
+
+  .hb-single-page .hb-footer,
+  .hb-strip__clone.hb-leaf__face--single .hb-footer {
+    padding-inline: 28px;
+  }
+
+  .hb-plate {
+    gap: 0.62rem;
+  }
+
+  .hb-plate__img {
+    max-height: 174px;
+  }
+
+  .hb-plate__name {
+    font-size: 0.68rem;
+  }
+
+  .hb-plate__role {
+    font-size: 0.82rem;
+  }
+
+  .hb-stamps {
+    min-height: 215px;
+    max-height: 242px;
+    flex: 1 1 auto;
+  }
+
+  .hb-stamp--s1 {
+    width: 26%;
+    left: 2.5%;
+    top: 3%;
+  }
+
+  .hb-stamp--s2 {
+    width: 21.5%;
+    left: 38.5%;
+    top: 1.5%;
+  }
+
+  .hb-stamp--s3 {
+    width: 23.5%;
+    left: 71.5%;
+    top: 4.5%;
+  }
+
+  .hb-stamp--s4 {
+    width: 23%;
+    left: 7.5%;
+    top: 53%;
+  }
+
+  .hb-stamp--s5 {
+    width: 25.5%;
+    left: 38%;
+    top: 45%;
+  }
+
+  .hb-stamp--s6 {
+    width: 21.5%;
+    left: 73%;
+    top: 52.5%;
+  }
+
+  .hb-about {
+    gap: 0.95rem;
+  }
+
+  .hb-about__name {
+    font-size: 0.76rem;
+  }
+
+  .hb-about__role {
+    font-size: 0.92rem;
+  }
+
+  .hb-about__headline {
+    font-size: 1.28rem;
+    line-height: 1.22;
+  }
+
+  .hb-about__bio {
+    font-size: 0.88rem;
+    line-height: 1.54;
+  }
+
+  .hb-about__closing {
+    margin-top: 0.25rem;
+    font-size: 0.76rem;
+  }
+
+  .hb-body {
+    gap: 0.85rem;
+  }
+
+  .hb-media-frame__img {
+    max-height: 230px;
+  }
+
+  .hb-title {
+    font-size: 1.28rem;
+    line-height: 1.2;
+    padding-bottom: 0.48rem;
+  }
+
+  .hb-details {
+    gap: 0.8rem;
+  }
+
+  .hb-detail {
+    gap: 0.25rem;
+  }
+
+  .hb-detail__heading {
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+  }
+
+  .hb-detail__text {
+    font-size: 0.88rem;
+    line-height: 1.48;
+  }
+
+  .hb-detail__note {
+    font-size: 0.94rem;
+    line-height: 1.42;
+  }
+
+  .hb-link-row {
+    gap: 0.65rem;
+    padding-top: 0.35rem;
+  }
+
+  .hb-link {
+    min-height: 44px;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.76rem;
+    flex: 1 1 auto;
+  }
+
+  .hb-footer {
+    margin-top: 0.75rem;
+    padding-top: 0.48rem;
+    font-size: 0.68rem;
+  }
+
+  .hb-footer--right {
+    padding-right: 26px;
+  }
+
+  .hb-edge-hint {
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hb-corner-btn,
+  .hb-corner-cue {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* Narrow phones (320px–390px) */
+@media (max-width: 400px) {
+  .hb-cover--single {
+    padding: 12px 19px 30px 13px;
+  }
+
+  .hb-book--single {
+    height: 540px;
+  }
+
+  .hb-single-page,
+  .hb-strip__clone.hb-leaf__face--single {
+    padding: 0.9rem 0.82rem 0.82rem 1.15rem;
+  }
+
+  .hb-media-frame__img {
+    max-height: 196px;
+  }
+
+  .hb-title {
+    font-size: 1.16rem;
+  }
+
+  .hb-detail__text {
+    font-size: 0.84rem;
+    line-height: 1.46;
+  }
+
+  .hb-edge-hint {
+    display: none;
+  }
+}
+
+/* Ultra-narrow 320px safety */
+@media (max-width: 340px) {
+  .hb-book--single {
+    height: 612px;
+  }
+
+  .hb-plate__img {
+    max-height: 152px;
+  }
+
+  .hb-stamps {
+    min-height: 210px;
+    max-height: 228px;
+  }
+
+  .hb-about {
+    gap: 0.72rem;
+  }
+
+  .hb-about__headline {
+    font-size: 1.14rem;
+  }
+
+  .hb-about__bio {
+    font-size: 0.82rem;
+    line-height: 1.48;
+  }
+
+  .hb-about__closing {
+    font-size: 0.72rem;
+  }
+
+  .hb-media-frame__img {
+    max-height: 162px;
+  }
+
+  .hb-title {
+    font-size: 1.08rem;
+  }
+
+  .hb-detail__text {
+    font-size: 0.81rem;
+    line-height: 1.44;
+  }
+}
+
+/* Reduced motion: disable curl, flutter, sway, and hover transitions */
+@media (prefers-reduced-motion: reduce) {
+  .hb-corner-btn {
+    transition: none !important;
+  }
+
+  .hb-edge-group {
+    transform: none !important;
+  }
+}
