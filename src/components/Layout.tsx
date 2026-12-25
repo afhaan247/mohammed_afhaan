@@ -29,6 +29,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
+  const menuAnchorRef = useRef<HTMLDivElement | null>(null);
   const location = useLocation();
 
   // Close mobile menu and return to top on route navigation
@@ -39,7 +40,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     }
   }, [location.pathname, location.hash]);
 
-  // Close drawer with Escape key and return focus to toggle button
+  // Close dropdown with Escape key and return focus to toggle button
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && menuOpen) {
@@ -51,12 +52,21 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
-  // Prevent background scrolling while drawer is open
+  // Close dropdown when tapping or clicking outside the menu anchor
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
+    if (!menuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (
+        menuAnchorRef.current &&
+        target instanceof Node &&
+        !menuAnchorRef.current.contains(target)
+      ) {
+        setMenuOpen(false);
+      }
     };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [menuOpen]);
 
   const handleCopyEmail = async () => {
@@ -100,60 +110,46 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             ))}
           </nav>
 
-          <button
-            ref={menuBtnRef}
-            type="button"
-            className="mobile-menu-btn"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-navigation-drawer"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            {menuOpen ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
-            <span>{menuOpen ? 'Close' : 'Menu'}</span>
-          </button>
+          <div className="mobile-menu-anchor" ref={menuAnchorRef}>
+            <button
+              ref={menuBtnRef}
+              type="button"
+              className="mobile-menu-btn"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation-menu"
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
+              <span>{menuOpen ? 'Close' : 'Menu'}</span>
+            </button>
+
+            {menuOpen && (
+              <nav
+                id="mobile-navigation-menu"
+                className="mobile-dropdown surface-burgundy"
+                aria-label="Mobile navigation"
+              >
+                {navItems.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    className={({ isActive }) =>
+                      `mobile-dropdown__link${
+                        isActive ? ' mobile-dropdown__link--active' : ''
+                      }`
+                    }
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    <span>{item.label}</span>
+                  </NavLink>
+                ))}
+              </nav>
+            )}
+          </div>
         </div>
       </header>
-
-      <div
-        id="mobile-navigation-drawer"
-        className={`mobile-drawer surface-burgundy${menuOpen ? ' mobile-drawer--open' : ''}`}
-        aria-hidden={!menuOpen}
-      >
-        <nav className="mobile-drawer__nav" aria-label="Mobile navigation">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                `mobile-drawer__link${isActive ? ' mobile-drawer__link--active' : ''}`
-              }
-              onClick={() => setMenuOpen(false)}
-            >
-              <span>{item.label}</span>
-              <ArrowRightIcon size={20} />
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="mobile-drawer__meta">
-          <span>{PROFILE.role}</span>
-          <span>{PROFILE.location}</span>
-          <span>{PROFILE.email}</span>
-          {PROFILE.resumeUrl && (
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="site-footer__link"
-            >
-              <FileTextIcon size={15} />
-              <span>Download Résumé (PDF)</span>
-            </a>
-          )}
-        </div>
-      </div>
 
       <main id="main-content" className="site-main" tabIndex={-1}>
         {children}
