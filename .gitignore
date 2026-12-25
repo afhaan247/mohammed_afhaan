@@ -1,0 +1,17 @@
+# Dependencies (must be installed per-OS, never committed from Windows)
+node_modules/
+
+# Build outputs & TypeScript incremental cache
+dist/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs & OS metadata
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
