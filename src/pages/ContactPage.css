@@ -1,4 +1,4 @@
-/* Contact Page Styles — Strictly #E8D2B5, #590907, #9FA69A */
+/* Contact Page Styles — Strictly #E8D2B5, #590907, #9FA69A, #B66A50 */
 
 .contact-grid {
   display: grid;
@@ -72,6 +72,19 @@
   line-height: var(--leading-normal);
 }
 
+/* Visually hidden honeypot field — keeps screen readers & tab users out */
+.form-honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .form-field {
   display: flex;
   flex-direction: column;
@@ -98,6 +111,18 @@
   font-size: var(--text-base);
 }
 
+.form-field__input:disabled,
+.form-field__textarea:disabled {
+  background-color: var(--color-sage);
+  border-style: dashed;
+  cursor: wait;
+}
+
+.form-field__input--invalid {
+  border-color: var(--color-copper);
+  box-shadow: inset 4px 0 0 var(--color-burgundy);
+}
+
 .form-field__textarea {
   min-height: 140px;
   resize: vertical;
@@ -114,6 +139,22 @@
   font-style: italic;
 }
 
+.form-field__error {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-burgundy);
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--color-copper);
+}
+
+.contact-form .btn:disabled {
+  background-color: var(--color-cream);
+  color: var(--color-burgundy);
+  box-shadow: none;
+  cursor: wait;
+}
+
 .form-status {
   padding: var(--space-3) var(--space-4);
   background-color: var(--color-cream);
@@ -121,6 +162,20 @@
   border: var(--border-strong);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.form-status--success {
+  background-color: var(--color-burgundy);
+  color: var(--color-cream);
+  border-color: var(--color-burgundy);
+  border-left: 4px solid var(--color-copper);
+}
+
+.form-status--error {
+  background-color: var(--color-cream);
+  color: var(--color-burgundy);
+  border-left: 4px solid var(--color-copper);
 }
 
 @media (max-width: 880px) {
