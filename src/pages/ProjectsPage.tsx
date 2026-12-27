@@ -10,6 +10,13 @@ import { OptimizedPicture, specKeyFromSrc } from '../components/OptimizedPicture
 import { ProjectCard } from '../components/ProjectCard';
 import './ProjectsPage.css';
 
+interface ProjectWriteup {
+  whyBuilt: string;
+  myContribution: string;
+  challenge: string;
+  outcomeAndLearning: string;
+}
+
 interface WorkShowcaseItem {
   id: string;
   number: string;
@@ -18,8 +25,7 @@ interface WorkShowcaseItem {
   title: string;
   imageSrc: string;
   imageAlt: string;
-  whyDeveloped?: string;
-  whatIGained?: string;
+  writeup?: ProjectWriteup;
   achievementNote?: string;
   pdfUrl?: string;
   repoUrl?: string;
@@ -35,6 +41,39 @@ const IMAGE_ALTS: Record<string, string> = {
     'TSM-Technova 2026 National AI Innovation Challenge finalist certificate preview',
 };
 
+const WORK_WRITEUPS: Record<string, ProjectWriteup> = {
+  airnexus: {
+    whyBuilt:
+      'Developed for SIH ’26 to make pollution easier to understand through location-based 3D visualizations of Delhi, rather than numerical readings alone.',
+    myContribution:
+      'I built the 3D visualization of pollution across Delhi and developed machine-learning models to analyze satellite-derived pollution data. The model outputs helped provide more accurate pollution values in the visualization.',
+    challenge:
+      'The main challenge was making the 3D visualization reflect accurate pollution values.',
+    outcomeAndLearning:
+      'In my presentation, I focused on explaining the machine-learning model and demonstrating the 3D visualization across Delhi. The project gave me hands-on experience with machine-learning workflows for pollution data and real-time visualization.',
+  },
+  'industrial-emission-monitoring': {
+    whyBuilt:
+      'Developed alongside my IEEE research to predict industrial emissions during live monitoring and trigger dynamic alerts when readings cross critical levels.',
+    myContribution:
+      'I built a machine-learning model to predict emissions from recent pollution readings, developed dynamic thresholds for the alert system, and implemented WebSocket connections for real-time updates.',
+    challenge:
+      'The main challenge was handling the emission data for each gas.',
+    outcomeAndLearning:
+      'The project provided a clear demonstration of the research, and I included the source-code link in the paper. I strengthened my Python backend skills and gained practical experience with machine learning and UI/UX design.',
+  },
+  'smart-resume-analyzer': {
+    whyBuilt:
+      'My first college project, built for a semester mini-project competition. It introduced me to turning an idea into a working web application.',
+    myContribution:
+      'I built the résumé analysis system and its scoring feature.',
+    challenge:
+      'The main challenge was producing accurate feedback and useful suggestions to help improve résumés.',
+    outcomeAndLearning:
+      'The project didn’t win the competition, but it gave me my first hands-on experience with web development and taught me the fundamentals of web design.',
+  },
+};
+
 const WORK_ITEMS: WorkShowcaseItem[] = HERO_BOOK_MEDIA.map((entry, idx) => ({
   id: entry.id,
   number: String(idx + 1).padStart(2, '0'),
@@ -43,8 +82,7 @@ const WORK_ITEMS: WorkShowcaseItem[] = HERO_BOOK_MEDIA.map((entry, idx) => ({
   title: entry.title,
   imageSrc: entry.kind === 'pdf' ? entry.previewSrc ?? '' : entry.src ?? '',
   imageAlt: IMAGE_ALTS[entry.id] ?? entry.alt ?? entry.title,
-  whyDeveloped: entry.whyDeveloped,
-  whatIGained: entry.whatIGained,
+  writeup: WORK_WRITEUPS[entry.id],
   achievementNote: entry.note,
   pdfUrl: entry.pdfUrl,
   repoUrl: entry.repoUrl,
@@ -128,18 +166,34 @@ export const ProjectsPage: React.FC = () => {
 
                   {item.kind === 'project' ? (
                     <div className="work-row__sections">
-                      {item.whyDeveloped && (
-                        <div className="work-row__block">
-                          <h3 className="work-row__subhead">Why I developed it</h3>
-                          <p className="work-row__text">{item.whyDeveloped}</p>
-                        </div>
-                      )}
+                      {item.writeup && (
+                        <>
+                          <div className="work-row__block">
+                            <h3 className="work-row__subhead">Why I built it</h3>
+                            <p className="work-row__text">{item.writeup.whyBuilt}</p>
+                          </div>
 
-                      {item.whatIGained && (
-                        <div className="work-row__block">
-                          <h3 className="work-row__subhead">What I gained</h3>
-                          <p className="work-row__text">{item.whatIGained}</p>
-                        </div>
+                          <div className="work-row__block work-row__block--accent">
+                            <h3 className="work-row__subhead">My contribution</h3>
+                            <p className="work-row__text">
+                              {item.writeup.myContribution}
+                            </p>
+                          </div>
+
+                          <div className="work-row__block">
+                            <h3 className="work-row__subhead">Challenge</h3>
+                            <p className="work-row__text">{item.writeup.challenge}</p>
+                          </div>
+
+                          <div className="work-row__block">
+                            <h3 className="work-row__subhead">
+                              Outcome &amp; learning
+                            </h3>
+                            <p className="work-row__text">
+                              {item.writeup.outcomeAndLearning}
+                            </p>
+                          </div>
+                        </>
                       )}
 
                       {item.repoUrl && (
