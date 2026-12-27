@@ -184,10 +184,13 @@
   padding-top: var(--space-1);
 }
 
-#industrial-emission-monitoring .work-row__actions .btn--secondary:not(:hover),
+#airnexus .work-row__actions .btn--secondary:not(:hover),
 #smart-resume-analyzer .work-row__actions .btn--secondary:not(:hover) {
-  background-color: #36454F;
-  color: #E8D2B5;
+  background-color: var(--color-sage);
+}
+
+#industrial-emission-monitoring .work-row__actions .btn--secondary:not(:hover) {
+  background-color: var(--color-cream);
 }
 
 /* Optional archive filter bar (activates when PROJECTS is populated) */
