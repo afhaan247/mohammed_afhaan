@@ -155,6 +155,8 @@ export interface BookMediaPage {
   previewSrc?: string;
   /** Root-relative PDF URL for open/download actions. */
   pdfUrl?: string;
+  /** Optional GitHub repository URL for project items. */
+  repoUrl?: string;
 }
 
 /** Unified entry shape consumed by the interactive PortfolioBook on /projects. */
@@ -539,6 +541,7 @@ export const HERO_BOOK_MEDIA: BookMediaPage[] = [
     title: 'AirNexus',
     src: '/book/airnexus.png',
     alt: 'AirNexus project screenshot',
+    repoUrl: 'https://github.com/afhaan247/AIRNEXUS',
     whyDeveloped:
       'Developed for SIH ’26 to make pollution easier to understand through location-based visualizations. The goal was to show how pollution levels affect specific areas instead of presenting only numerical readings.',
     whatIGained:
@@ -550,6 +553,7 @@ export const HERO_BOOK_MEDIA: BookMediaPage[] = [
     title: 'Industrial Intelligent Emission Monitoring',
     src: '/book/industrial-emission-monitoring.png',
     alt: 'Industrial Intelligent Emission Monitoring project screenshot',
+    repoUrl: 'https://github.com/afhaan247/ecostream-dashboard',
     whyDeveloped:
       'Developed alongside my IEEE research to predict industrial emissions during live monitoring and trigger dynamic alerts when readings cross critical levels.',
     whatIGained:
@@ -561,6 +565,7 @@ export const HERO_BOOK_MEDIA: BookMediaPage[] = [
     title: 'Smart Resume Analyzer',
     src: '/book/smart-resume-analyzer.jpg',
     alt: 'Smart Resume Analyzer project screenshot',
+    repoUrl: 'https://github.com/afhaan247/Smart-Resume-Analyzer',
     whyDeveloped:
       'My first college project, built for a semester mini-project competition. It was my introduction to turning an idea into a working web application.',
     whatIGained:

@@ -22,6 +22,7 @@ interface WorkShowcaseItem {
   whatIGained?: string;
   achievementNote?: string;
   pdfUrl?: string;
+  repoUrl?: string;
 }
 
 const IMAGE_ALTS: Record<string, string> = {
@@ -46,6 +47,7 @@ const WORK_ITEMS: WorkShowcaseItem[] = HERO_BOOK_MEDIA.map((entry, idx) => ({
   whatIGained: entry.whatIGained,
   achievementNote: entry.note,
   pdfUrl: entry.pdfUrl,
+  repoUrl: entry.repoUrl,
 }));
 
 export const ProjectsPage: React.FC = () => {
@@ -137,6 +139,21 @@ export const ProjectsPage: React.FC = () => {
                         <div className="work-row__block">
                           <h3 className="work-row__subhead">What I gained</h3>
                           <p className="work-row__text">{item.whatIGained}</p>
+                        </div>
+                      )}
+
+                      {item.repoUrl && (
+                        <div className="work-row__actions">
+                          <a
+                            href={item.repoUrl}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            className="btn btn--secondary"
+                            aria-label={`View ${item.title} repository on GitHub`}
+                          >
+                            <span>View repository</span>
+                            <ArrowUpRightIcon size={15} />
+                          </a>
                         </div>
                       )}
                     </div>
