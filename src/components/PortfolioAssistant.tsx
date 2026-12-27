@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   matchAssistantResponse,
   SUGGESTED_QUESTIONS,
@@ -25,18 +25,36 @@ const createWelcome = (id: number): ChatMessage => ({
 });
 
 const REPLY_DELAY_MS = 2000;
+const MOBILE_QUERY = '(max-width: 520px)';
+const OBSTRUCTING_SELECTOR =
+  'main .btn, main input, main textarea, main select, main .work-frame, footer a, footer button';
+
+interface ViewportBounds {
+  top: number;
+  height: number;
+}
 
 export const PortfolioAssistant: React.FC = () => {
+  const location = useLocation();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [isThinking, setIsThinking] = useState(false);
+  const [isTucked, setIsTucked] = useState(false);
+  const [mobileBounds, setMobileBounds] = useState<ViewportBounds | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>(() => [createWelcome(1)]);
 
   const nextIdRef = useRef(2);
   const replyTimerRef = useRef<number | null>(null);
+  const restoreFocusRef = useRef(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const threadRef = useRef<HTMLDivElement | null>(null);
+
+  const closePanel = (restoreFocus: boolean) => {
+    restoreFocusRef.current = restoreFocus;
+    setOpen(false);
+  };
 
   // Clear pending reply timer on unmount
   useEffect(() => {
@@ -47,6 +65,126 @@ export const PortfolioAssistant: React.FC = () => {
     };
   }, []);
 
+  // Restore focus to launcher after it becomes visible again on close
+  useEffect(() => {
+    if (!open && restoreFocusRef.current) {
+      restoreFocusRef.current = false;
+      window.requestAnimationFrame(() => {
+        toggleRef.current?.focus();
+      });
+    }
+  }, [open]);
+
+  // Keep mobile launcher clear of interactive controls, media frames, and active form inputs
+  useEffect(() => {
+    if (open) {
+      setIsTucked(false);
+      return;
+    }
+
+    const mq = window.matchMedia(MOBILE_QUERY);
+    let rafId: number | null = null;
+
+    const evaluateOverlap = () => {
+      rafId = null;
+      if (!mq.matches) {
+        setIsTucked(false);
+        return;
+      }
+
+      const active = document.activeElement;
+      if (
+        active instanceof HTMLElement &&
+        !rootRef.current?.contains(active) &&
+        active.matches('input, textarea, select')
+      ) {
+        setIsTucked(true);
+        return;
+      }
+
+      // Compute the resting bottom-right launcher hit box (44x44 + safe margin)
+      const margin = 8;
+      const fabRight = window.innerWidth - 10;
+      const fabBottom = window.innerHeight - 10;
+      const fabLeft = fabRight - 44;
+      const fabTop = fabBottom - 44;
+
+      const targets = document.querySelectorAll<HTMLElement>(OBSTRUCTING_SELECTOR);
+      let overlaps = false;
+      for (const el of targets) {
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) continue;
+        if (
+          rect.right + margin > fabLeft &&
+          rect.left - margin < fabRight &&
+          rect.bottom + margin > fabTop &&
+          rect.top - margin < fabBottom
+        ) {
+          overlaps = true;
+          break;
+        }
+      }
+      setIsTucked(overlaps);
+    };
+
+    const schedule = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(evaluateOverlap);
+      }
+    };
+
+    schedule();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    document.addEventListener('focusin', schedule);
+    document.addEventListener('focusout', schedule);
+    mq.addEventListener('change', schedule);
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      document.removeEventListener('focusin', schedule);
+      document.removeEventListener('focusout', schedule);
+      mq.removeEventListener('change', schedule);
+    };
+  }, [open, location.pathname, location.hash]);
+
+  // Fit open mobile panel within visualViewport so soft keyboard never hides header or input
+  useEffect(() => {
+    if (!open) {
+      setMobileBounds(null);
+      return;
+    }
+
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const vv = window.visualViewport;
+
+    const syncViewport = () => {
+      if (!mq.matches || !vv) {
+        setMobileBounds(null);
+        return;
+      }
+      setMobileBounds({
+        top: Math.max(0, Math.round(vv.offsetTop)),
+        height: Math.round(vv.height),
+      });
+    };
+
+    syncViewport();
+    vv?.addEventListener('resize', syncViewport);
+    vv?.addEventListener('scroll', syncViewport);
+    window.addEventListener('resize', syncViewport);
+    mq.addEventListener('change', syncViewport);
+
+    return () => {
+      vv?.removeEventListener('resize', syncViewport);
+      vv?.removeEventListener('scroll', syncViewport);
+      window.removeEventListener('resize', syncViewport);
+      mq.removeEventListener('change', syncViewport);
+    };
+  }, [open]);
+
   // Focus input when opening and restore focus to button on Escape
   useEffect(() => {
     if (!open) return;
@@ -56,8 +194,7 @@ export const PortfolioAssistant: React.FC = () => {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setOpen(false);
-        toggleRef.current?.focus();
+        closePanel(true);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -107,8 +244,21 @@ export const PortfolioAssistant: React.FC = () => {
     askQuestion(input);
   };
 
+  const rootStyle: React.CSSProperties | undefined =
+    open && mobileBounds
+      ? {
+          top: `${mobileBounds.top}px`,
+          height: `${mobileBounds.height}px`,
+          bottom: 'auto',
+        }
+      : undefined;
+
   return (
-    <div className="pa-root">
+    <div
+      ref={rootRef}
+      className={`pa-root${open ? ' pa-root--open' : ''}`}
+      style={rootStyle}
+    >
       {open && (
         <section
           id="portfolio-assistant-panel"
@@ -125,10 +275,7 @@ export const PortfolioAssistant: React.FC = () => {
               type="button"
               className="pa-close-btn"
               aria-label="Close portfolio assistant"
-              onClick={() => {
-                setOpen(false);
-                toggleRef.current?.focus();
-              }}
+              onClick={() => closePanel(true)}
             >
               <CloseIcon size={16} />
             </button>
@@ -234,11 +381,19 @@ export const PortfolioAssistant: React.FC = () => {
       <button
         ref={toggleRef}
         type="button"
-        className="pa-fab"
+        className={`pa-fab${!open && isTucked ? ' pa-fab--tucked' : ''}`}
         aria-expanded={open}
         aria-controls="portfolio-assistant-panel"
         aria-label={open ? 'Close portfolio assistant' : 'Open portfolio assistant'}
-        onClick={() => setOpen((prev) => !prev)}
+        aria-hidden={!open && isTucked ? true : undefined}
+        tabIndex={!open && isTucked ? -1 : undefined}
+        onClick={() => {
+          if (open) {
+            closePanel(true);
+          } else {
+            setOpen(true);
+          }
+        }}
       >
         {open ? <CloseIcon size={18} /> : <MessageSquareIcon size={18} />}
         <span className="pa-fab__label">{open ? 'Close' : 'Assistant'}</span>
