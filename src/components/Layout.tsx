@@ -11,6 +11,7 @@ import {
   FileTextIcon,
   MenuIcon,
 } from './Icons';
+import { PortfolioAssistant } from './PortfolioAssistant';
 import './Layout.css';
 
 interface LayoutProps {
@@ -239,6 +240,8 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
           </div>
         </div>
       </footer>
+
+      <PortfolioAssistant />
     </>
   );
 };

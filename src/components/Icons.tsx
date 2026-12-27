@@ -83,6 +83,19 @@ export const FileTextIcon: React.FC<IconProps> = ({ size = 16, className }) => (
   </svg>
 );
 
+export const MessageSquareIcon: React.FC<IconProps> = ({ size = 18, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+  </svg>
+);
+
+export const SendIcon: React.FC<IconProps> = ({ size = 16, className }) => (
+  <svg {...baseProps(size, className)}>
+    <path d="M22 2 11 13" />
+    <path d="m22 2-7 20-4-9-9-4Z" />
+  </svg>
+);
+
 export const BrandMarkIcon: React.FC<{ size?: number }> = ({ size = 28 }) => (
   <svg
     width={size}
