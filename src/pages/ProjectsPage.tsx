@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  HERO_BOOK_MEDIA,
   PROJECT_CATEGORIES,
   PROJECTS,
   type ProjectCategory,
@@ -23,59 +24,29 @@ interface WorkShowcaseItem {
   pdfUrl?: string;
 }
 
-const WORK_ITEMS: WorkShowcaseItem[] = [
-  {
-    id: 'airnexus',
-    number: '01',
-    kind: 'project',
-    label: 'Project',
-    title: 'AirNexus',
-    imageSrc: '/book/airnexus.png',
-    imageAlt: 'AirNexus project screenshot showing location-based air pollution visualization',
-    whyDeveloped:
-      'Developed for SIH ’26 to make pollution easier to understand through location-based visualizations. The goal was to show how pollution affects specific areas instead of presenting only numerical readings.',
-    whatIGained:
-      'Built hands-on experience developing machine-learning workflows for live pollution data, including satellite-informed inputs and real-time visualization.',
-  },
-  {
-    id: 'industrial-emission-monitoring',
-    number: '02',
-    kind: 'project',
-    label: 'Project',
-    title: 'Industrial Intelligent Emission Monitoring',
-    imageSrc: '/book/industrial-emission-monitoring.png',
-    imageAlt:
-      'Industrial Intelligent Emission Monitoring dashboard screenshot showing live emission readings and alerts',
-    whyDeveloped:
-      'Developed alongside my IEEE research to predict industrial emissions during live monitoring and trigger dynamic alerts when readings cross critical levels.',
-    whatIGained:
-      'Strengthened my Python backend skills, developed separate machine-learning components for emission prediction and alerting, and gained practical UI/UX design experience.',
-  },
-  {
-    id: 'smart-resume-analyzer',
-    number: '03',
-    kind: 'project',
-    label: 'Project',
-    title: 'Smart Resume Analyzer',
-    imageSrc: '/book/smart-resume-analyzer.jpg',
-    imageAlt: 'Smart Resume Analyzer web application screenshot',
-    whyDeveloped:
-      'My first college project, built for a semester mini-project competition. It was my introduction to turning an idea into a working web application.',
-    whatIGained:
-      'Learned the fundamentals of web design and gained my first experience building a complete project.',
-  },
-  {
-    id: 'technova-finalist',
-    number: '04',
-    kind: 'achievement',
-    label: 'Achievement',
-    title: 'TechNova Finalist',
-    imageSrc: '/book/technova-finalist-preview.jpg',
-    imageAlt: 'TSM-Technova 2026 National AI Innovation Challenge finalist certificate preview',
-    achievementNote: 'Finalist — TSM-Technova 2026 National AI Innovation Challenge',
-    pdfUrl: '/book/technova-finalist-certificate.pdf',
-  },
-];
+const IMAGE_ALTS: Record<string, string> = {
+  airnexus:
+    'AirNexus project screenshot showing location-based air pollution visualization',
+  'industrial-emission-monitoring':
+    'Industrial Intelligent Emission Monitoring dashboard screenshot showing live emission readings and alerts',
+  'smart-resume-analyzer': 'Smart Resume Analyzer web application screenshot',
+  'technova-finalist':
+    'TSM-Technova 2026 National AI Innovation Challenge finalist certificate preview',
+};
+
+const WORK_ITEMS: WorkShowcaseItem[] = HERO_BOOK_MEDIA.map((entry, idx) => ({
+  id: entry.id,
+  number: String(idx + 1).padStart(2, '0'),
+  kind: entry.kind === 'pdf' ? 'achievement' : 'project',
+  label: entry.kind === 'pdf' ? 'Achievement' : 'Project',
+  title: entry.title,
+  imageSrc: entry.kind === 'pdf' ? entry.previewSrc ?? '' : entry.src ?? '',
+  imageAlt: IMAGE_ALTS[entry.id] ?? entry.alt ?? entry.title,
+  whyDeveloped: entry.whyDeveloped,
+  whatIGained: entry.whatIGained,
+  achievementNote: entry.note,
+  pdfUrl: entry.pdfUrl,
+}));
 
 export const ProjectsPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<'All' | ProjectCategory>('All');

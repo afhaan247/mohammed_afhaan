@@ -31,7 +31,7 @@ export const FALLBACK_TEXT =
   'I don’t have that detail here. You can ask Mohammed through the Contact page.';
 
 export const WELCOME_MESSAGE: AssistantResponse = {
-  text: 'Hi! I’m a rule-based portfolio assistant — not Mohammed or a live chat with him. I can answer quick questions about his published projects, résumé, research, skills, education, and availability using only facts on this site.',
+  text: 'Hi! I can help you explore Mohammed’s projects, résumé, research, skills, and availability.',
   links: [
     { label: 'About', to: '/about' },
     { label: 'Work', to: '/projects' },

@@ -33,12 +33,17 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const menuAnchorRef = useRef<HTMLDivElement | null>(null);
   const location = useLocation();
 
-  // Close mobile menu and return to top on route navigation
+  // Close mobile menu and scroll to target hash or top on route navigation
   useEffect(() => {
     setMenuOpen(false);
-    if (!location.hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        return;
+      }
     }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [location.pathname, location.hash]);
 
   // Close dropdown with Escape key and return focus to toggle button

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  HERO_BOOK_MEDIA,
   MILESTONES,
   PROFILE,
   PROJECTS,
@@ -17,6 +18,7 @@ import {
 import { ProjectCard } from '../components/ProjectCard';
 import { SystemDiagram } from '../components/SystemDiagram';
 import { HeroPortfolioBook } from '../components/HeroPortfolioBook';
+import { OptimizedPicture, specKeyFromSrc } from '../components/OptimizedPicture';
 import './HomePage.css';
 
 const shortCategoryLabels: Record<string, string> = {
@@ -27,10 +29,20 @@ const shortCategoryLabels: Record<string, string> = {
   'MLOps & Data': 'MLOps',
 };
 
+const FEATURED_WORK_IDS = ['airnexus', 'industrial-emission-monitoring'] as const;
+
+function firstSentence(text?: string): string {
+  if (!text) return '';
+  const match = text.match(/^.*?[.!?](?:\s|$)/);
+  return match ? match[0].trim() : text;
+}
+
 export const HomePage: React.FC = () => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const featured = PROJECTS[selectedIndex] ?? PROJECTS[0];
-  const githubProfile = PROFILE.socials.find((s) => s.id === 'github');
+  const featuredWorkPreview = FEATURED_WORK_IDS.map((id) =>
+    HERO_BOOK_MEDIA.find((item) => item.id === id)
+  ).filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   const hasOptionalContent =
     WRITING.length > 0 || TALKS_AND_EVENTS.length > 0 || MILESTONES.length > 0;
@@ -253,7 +265,7 @@ export const HomePage: React.FC = () => {
             <div className="section-header__copy">
               <span className="eyebrow">Selected Work</span>
               <h2 id="projects-heading" className="section-title">
-                Projects &amp; <em>case studies</em>
+                Featured <em>projects</em>
               </h2>
             </div>
             <Link to="/projects" className="btn btn--secondary">
@@ -273,31 +285,67 @@ export const HomePage: React.FC = () => {
               ))}
             </div>
           ) : (
-            <div className="coming-soon-card">
-              <div className="coming-soon-card__copy">
-                <span className="eyebrow">Status · In preparation</span>
-                <h3 className="coming-soon-card__title">Projects coming soon</h3>
-                <p>
-                  Selected AI/ML and full-stack case studies will be published here
-                  shortly. In the meantime, you can browse repositories on GitHub or
-                  review my published IEEE research above.
-                </p>
+            <div className="work-preview">
+              <div className="work-preview__grid">
+                {featuredWorkPreview.map((item, idx) => {
+                  const specKey = specKeyFromSrc(item.src);
+                  return (
+                    <article key={item.id} className="work-preview-card">
+                      <Link
+                        to={`/projects#${item.id}`}
+                        className="work-preview-card__media"
+                        aria-label={`View ${item.title} on the Work page`}
+                      >
+                        {specKey ? (
+                          <OptimizedPicture
+                            specKey={specKey}
+                            alt={item.alt ?? `${item.title} project screenshot`}
+                            className="work-preview-card__img"
+                            sizes="(max-width: 760px) 92vw, 560px"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : (
+                          item.src && (
+                            <img
+                              src={item.src}
+                              alt={item.alt ?? `${item.title} project screenshot`}
+                              className="work-preview-card__img"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          )
+                        )}
+                      </Link>
+                      <div className="work-preview-card__body">
+                        <span className="work-preview-card__meta">
+                          Project 0{idx + 1}
+                        </span>
+                        <h3 className="work-preview-card__title">{item.title}</h3>
+                        <p className="work-preview-card__summary">
+                          {firstSentence(item.whyDeveloped)}
+                        </p>
+                        <Link
+                          to={`/projects#${item.id}`}
+                          className="link-editorial"
+                        >
+                          <span>View on Work page</span>
+                          <ArrowRightIcon size={14} />
+                        </Link>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
-              <div className="coming-soon-card__actions">
-                {githubProfile?.url && (
-                  <a
-                    href={githubProfile.url}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="btn btn--primary"
-                  >
-                    <span>Visit GitHub</span>
-                    <ArrowUpRightIcon size={15} />
-                  </a>
-                )}
-                <Link to="/contact" className="btn btn--secondary">
-                  <span>Get in touch</span>
-                  <ArrowRightIcon size={15} />
+
+              <div className="work-preview__footer">
+                <p>
+                  Plus <strong>Smart Resume Analyzer</strong> and the{' '}
+                  <strong>TechNova Finalist</strong> certificate on the Work page.
+                </p>
+                <Link to="/projects" className="link-editorial">
+                  <span>Explore all work</span>
+                  <ArrowRightIcon size={14} />
                 </Link>
               </div>
             </div>
@@ -414,7 +462,7 @@ export const HomePage: React.FC = () => {
                     className="link-editorial"
                   >
                     <FileTextIcon size={14} />
-                    <span>Download Résumé</span>
+                    <span>Download Résumé (PDF)</span>
                   </a>
                 )}
               </div>
