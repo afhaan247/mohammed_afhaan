@@ -184,6 +184,12 @@
   padding-top: var(--space-1);
 }
 
+#industrial-emission-monitoring .work-row__actions .btn--secondary:not(:hover),
+#smart-resume-analyzer .work-row__actions .btn--secondary:not(:hover) {
+  background-color: #36454F;
+  color: #E8D2B5;
+}
+
 /* Optional archive filter bar (activates when PROJECTS is populated) */
 .filter-bar {
   display: flex;
